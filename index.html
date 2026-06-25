@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Jatt - Plombier Chauffagiste à Couzeix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: #FFC700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            color: #001a4d;
+            margin-bottom: 2px;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #cc9900;
+            font-weight: bold;
+        }
+
+        .desktop-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .desktop-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .desktop-menu a:hover {
+            color: #FFC700;
+        }
+
+        .call-btn {
+            background: #FFC700;
+            color: #001a4d;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .call-btn:hover {
+            background: #FFD700;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .hero-text .subtitle {
+            font-size: 2rem;
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #ddd;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #FFC700;
+            color: #001a4d;
+        }
+
+        .btn-primary:hover {
+            background: #FFD700;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #001a4d;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-box {
+            width: 250px;
+            height: 250px;
+            background: #FFC700;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero-box-icon {
+            font-size: 80px;
+            margin-bottom: 10px;
+        }
+
+        .hero-box-text {
+            color: #001a4d;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background: #FFC700;
+            padding: 1.5rem 2rem;
+            color: #001a4d;
+        }
+
+        .info-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 32px;
+        }
+
+        .info-item p:first-child {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .info-item p:last-child {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 3rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #001a4d;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #FFC700;
+            transition: box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #001a4d;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 3rem 2rem;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .carousel {
+            position: relative;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #FFC700;
+            color: #001a4d;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .carousel-nav:hover {
+            background: #FFD700;
+        }
+
+        .carousel-prev {
+            left: 1rem;
+        }
+
+        .carousel-next {
+            right: 1rem;
+        }
+
+        .carousel-counter {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: #001a4d;
+            color: #FFD700;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .thumbnail {
+            width: 120px;
+            height: 100px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #ddd;
+            opacity: 0.6;
+            flex-shrink: 0;
+        }
+
+        .thumbnail.active {
+            border: 4px solid #FFC700;
+            opacity: 1;
+        }
+
+        .thumbnail:hover {
+            opacity: 0.8;
+        }
+
+        .add-photo-section {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0ecff 100%);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .add-photo-btn {
+            width: 100%;
+            background: #FFC700;
+            color: #001a4d;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-photo-btn:hover {
+            background: #FFD700;
+        }
+
+        .photo-input-form {
+            display: none;
+            gap: 1rem;
+        }
+
+        .photo-input-form.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-input-form input {
+            padding: 0.75rem;
+            border: 2px solid #FFC700;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .photo-input-form input:focus {
+            outline: none;
+            border-color: #001a4d;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-buttons button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-buttons .btn-add {
+            background: #FFC700;
+            color: #001a4d;
+        }
+
+        .form-buttons .btn-add:hover {
+            background: #FFD700;
+        }
+
+        .form-buttons .btn-cancel {
+            background: #999;
+            color: white;
+        }
+
+        .form-buttons .btn-cancel:hover {
+            background: #777;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .thumbnail-wrapper {
+            position: relative;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #001a4d;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact h2 {
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            color: #FFC700;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .contact-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #FFC700;
+        }
+
+        .contact-item p {
+            color: #ccc;
+        }
+
+        .contact-form {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .contact-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            background: #FFC700;
+            color: #001a4d;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #FFD700;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #999;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p:first-child {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .desktop-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-box {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-box-icon {
+                font-size: 60px;
+            }
+        }
+
+        .thumbnail.delete-mode {
+            opacity: 0.3;
+        }
+
+        .info-item {
+            justify-content: center;
+        }
+
+        input[type="text"], input[type="email"] {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo-circle">⚙️</div>
+                <div class="logo-text">
+                    <h1>El Jatt</h1>
+                    <p>Plombier • Chauffagiste</p>
+                </div>
+            </div>
+
+            <div class="desktop-menu">
+                <a href="#services">Services</a>
+                <a href="#gallery">Galerie</a>
+                <a href="#contact">Contact</a>
+                <a href="tel:0750984113" class="call-btn">Appeler</a>
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h2>El Jatt</h2>
+                <p class="subtitle">Plombier • Chauffagiste</p>
+                <p>Votre expert en plomberie et chauffage à Couzeix et alentours. Service professionnel, rapide et de confiance depuis des années.</p>
+                <div class="hero-buttons">
+                    <a href="tel:0750984113" class="btn btn-primary">📞 Appeler maintenant</a>
+                    <a href="#contact" class="btn btn-secondary">Message</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-box">
+                    <div class="hero-box-icon">🔧</div>
+                    <div class="hero-box-text">Service Pro</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Bar -->
+    <section class="info-bar">
+        <div class="info-container">
+            <div class="info-item">
+                <div class="info-icon">🕐</div>
+                <div>
+                    <p>Ouvert jusqu'à 19h00</p>
+                    <p>Lun-Ven: 8h-19h</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div>
+                    <p>07 50 98 41 13</p>
+                    <p>Dépannage 24/7</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div>
+                    <p>Couzeix, France</p>
+                    <p>Intervention rapide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="services-container">
+            <h2>Nos Services</h2>
+            <p class="section-subtitle">Expertise complète en plomberie et chauffage</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Plomberie</h3>
+                    <p>Installation, réparation et maintenance de vos systèmes de plomberie</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔥</div>
+                    <h3>Chauffage</h3>
+                    <p>Installation et entretien de chaudières et systèmes de chauffage</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Dépannage 24/7</h3>
+                    <p>Intervention d'urgence disponible 7 jours sur 7</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Vente d'équipements</h3>
+                    <p>Radiateurs, tuyauterie et accessoires de qualité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="gallery-container">
+            <h2>Notre Galerie</h2>
+            <p class="section-subtitle">Découvrez nos réalisations professionnelles</p>
+
+            <div id="carouselSection" style="display: none;">
+                <div class="carousel">
+                    <img id="mainImage" src="" alt="Photo">
+                    <button class="carousel-nav carousel-prev" onclick="prevPhoto()">❮</button>
+                    <button class="carousel-nav carousel-next" onclick="nextPhoto()">❯</button>
+                    <div class="carousel-counter">
+                        <span id="photoCounter">1</span> / <span id="photoTotal">1</span>
+                    </div>
+                </div>
+
+                <div class="thumbnails" id="thumbnailsContainer"></div>
+            </div>
+
+            <div class="add-photo-section">
+                <button class="add-photo-btn" onclick="togglePhotoForm()">➕ Ajouter une photo de vos travaux</button>
+                
+                <div class="photo-input-form" id="photoForm">
+                    <div>
+                        <label style="display: block; color: #001a4d; font-weight: bold; margin-bottom: 0.5rem;">URL de la photo</label>
+                        <input type="text" id="photoUrl" placeholder="https://exemple.com/photo.jpg">
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Collez l'URL d'une image (JPG ou PNG)</p>
+                    </div>
+                    <div class="form-buttons">
+                        <button class="btn-add" onclick="addPhoto()">Ajouter</button>
+                        <button class="btn-cancel" onclick="togglePhotoForm()">Annuler</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emptyMessage" style="text-align: center; padding: 2rem; display: none;">
+                <p style="color: #666; margin-bottom: 1rem;">Aucune photo pour le moment.</p>
+                <button class="btn btn-primary" onclick="togglePhotoForm()">Ajouter vos premières photos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <div>
+                <h2>Contactez-nous</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3>Téléphone</h3>
+                            <a href="tel:0750984113">07 50 98 41 13</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h3>Email</h3>
+                            <a href="mailto:contact@eljatt.com">contact@eljatt.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Adresse</h3>
+                            <p>3 rue Buis<br>87270 Couzeix<br>France</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <h3>Horaires</h3>
+                            <p>Lun-Ven: 8h00 - 19h00<br>Dépannage 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Message rapide</h3>
+                <form onsubmit="submitForm(event)">
+                    <input type="text" placeholder="Votre nom" required>
+                    <input type="email" placeholder="Votre email" required>
+                    <textarea placeholder="Votre message" rows="4" required></textarea>
+                    <button type="submit">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 El Jatt - Plombier Chauffagiste. Tous droits réservés.</p>
+        <p style="font-size: 0.9rem;">Couzeix, France | Service professionnel de qualité</p>
+    </footer>
+
+    <script>
+        // Default photos
+        let photos = [
+            { id: 1, src: 'https://images.unsplash.com/photo-1585397991041-4d5f3b4e64d8?w=500&h=400&fit=crop', alt: 'Installation plomberie' },
+            { id: 2, src: 'https://images.unsplash.com/photo-1581092161562-40038f60e5ff?w=500&h=400&fit=crop', alt: 'Chaudière chauffage' },
+            { id: 3, src: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=400&fit=crop', alt: 'Radiateur moderne' }
+        ];
+        let currentPhotoIndex = 0;
+
+        // Initialize gallery
+        function initGallery() {
+            updateGallery();
+            document.getElementById('carouselSection').style.display = photos.length > 0 ? 'block' : 'none';
+            document.getElementById('emptyMessage').style.display = photos.length === 0 ? 'block' : 'none';
+        }
+
+        function updateGallery() {
+            if (photos.length === 0) return;
+
+            document.getElementById('mainImage').src = photos[currentPhotoIndex].src;
+            document.getElementById('mainImage').alt = photos[currentPhotoIndex].alt;
+            document.getElementById('photoCounter').textContent = currentPhotoIndex + 1;
+            document.getElementById('photoTotal').textContent = photos.length;
+
+            // Update thumbnails
+            const thumbnailsContainer = document.getElementById('thumbnailsContainer');
+            thumbnailsContainer.innerHTML = '';
+            
+            photos.forEach((photo, index) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'thumbnail-wrapper';
+                
+                const img = document.createElement('img');
+                img.className = `thumbnail ${index === currentPhotoIndex ? 'active' : ''}`;
+                img.src = photo.src;
+                img.alt = photo.alt;
+                img.onclick = () => {
+                    currentPhotoIndex = index;
+                    updateGallery();
+                };
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.innerHTML = '✕';
+                deleteBtn.onclick = (e) => {
+                    e.preventDefault();
+                    removePhoto(photo.id);
+                };
+
+                wrapper.appendChild(img);
+                wrapper.appendChild(deleteBtn);
+                thumbnailsContainer.appendChild(wrapper);
+            });
+        }
+
+        function nextPhoto() {
+            if (photos.length > 0) {
+                currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+                updateGallery();
+            }
+        }
+
+        function prevPhoto() {
+            if (photos.length > 0) {
+                currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+                updateGallery();
+            }
+        }
+
+        function togglePhotoForm() {
+            document.getElementById('photoForm').classList.toggle('active');
+        }
+
+        function addPhoto() {
+            const url = document.getElementById('photoUrl').value.trim();
+            if (url) {
+                photos.push({
+                    id: Date.now(),
+                    src: url,
+                    alt: `Travail El Jatt ${photos.length + 1}`
+                });
+                document.getElementById('photoUrl').value = '';
+                togglePhotoForm();
+                updateGallery();
+                document.getElementById('carouselSection').style.display = 'block';
+                document.getElementById('emptyMessage').style.display = 'none';
+            } else {
+                alert('Veuillez entrer une URL valide');
+            }
+        }
+
+        function removePhoto(id) {
+            photos = photos.filter(p => p.id !== id);
+            if (currentPhotoIndex >= photos.length && currentPhotoIndex > 0) {
+                currentPhotoIndex--;
+            }
+            updateGallery();
+            
+            if (photos.length === 0) {
+                document.getElementById('carouselSection').style.display = 'none';
+                document.getElementById('emptyMessage').style.display = 'block';
+            }
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Merci pour votre message! Nous vous contacterons bientôt.');
+            event.target.reset();
+        }
+
+        // Enter key to add photo
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('photoUrl').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addPhoto();
+                }
+            });
+            initGallery();
+        });
+    </script>
+</body>
+</html>
